@@ -8,11 +8,18 @@
 :root{color-scheme:light}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gio Games</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1b1240">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Gio Games">
 <meta property="og:description" content="Minijogos para jogar no navegador, no PC ou no celular. Sem instalar nada.">
 <meta property="og:url" content="https://giovanniluiz.github.io/gio-games/">
+<meta property="og:site_name" content="Gio Games">
+<meta property="og:image" content="https://giovanniluiz.github.io/gio-games/previews/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
@@ -112,6 +119,36 @@ footer{text-align:center;margin-top:28px;color:var(--muted);font-size:.9rem}
 .news time{flex:none;min-width:70px;font-size:.75rem;font-weight:700;color:var(--accent2)}
 .tip{max-width:460px;margin:0 auto 18px;text-align:left}
 .tip p{margin:8px 0 0!important;font-size:.9rem}
+
+.mascot{width:104px!important;filter:drop-shadow(0 6px 14px var(--glow))}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:color-mix(in srgb,var(--card) 92%,transparent);border-bottom:2px solid var(--border);backdrop-filter:blur(8px);transform:translateY(-110%);transition:transform .25s}
+.topbar.show{transform:none}
+.topbar a.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--neon);font-family:"Press Start 2P",ui-monospace,monospace;font-size:12px;text-shadow:0 0 8px var(--glow);margin-right:auto}
+.topbar svg.lm{width:34px;height:34px;flex:none}
+.topbar button{font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;border:2px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:6px 12px}
+.topbar button:hover{border-color:var(--accent)}
+.extras{display:grid;gap:12px;margin:0 auto 22px;max-width:760px}
+.strip{background:var(--card);border:2px solid var(--border);border-radius:14px;padding:12px 16px;text-align:left}
+.strip h3{margin:0 0 8px;font-size:.95rem}
+.strip .row{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:.85rem;font-weight:700;color:var(--text);border:2px solid var(--border);border-radius:999px;padding:6px 12px;background:transparent}
+.pill:hover{border-color:var(--accent);box-shadow:0 0 10px var(--glow)}
+.pill.done{border-color:#2e7d32}
+.strip small{display:block;margin-top:8px;color:var(--muted);font-size:.78rem}
+.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.ach div{border:2px solid var(--border);border-radius:12px;padding:8px 10px;font-size:.82rem;line-height:1.35;opacity:.5;filter:grayscale(1)}
+.ach div.on{opacity:1;filter:none;border-color:var(--accent2)}
+.ach b{display:block;font-size:.9rem}
+.tools{display:grid;gap:12px;margin:0 0 20px}
+.tools .top{display:flex;flex-wrap:wrap;gap:10px}
+.tools input[type=search],.tools select{font:inherit;color:var(--text);background:var(--card);border:2px solid var(--border);border-radius:12px;padding:10px 14px}
+.tools input[type=search]{flex:1 1 220px;min-width:0}
+.tools input:focus-visible,.tools select:focus-visible,.chip:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.85rem;cursor:pointer;border:2px solid var(--border);background:var(--card);color:var(--muted);border-radius:999px;padding:6px 14px}
+.chip[aria-pressed="true"]{border-color:var(--accent);color:var(--text);box-shadow:0 0 10px var(--glow)}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+.empty button{font:inherit;font-weight:700;cursor:pointer;margin-top:10px;border:2px solid var(--accent);background:transparent;color:var(--text);border-radius:999px;padding:8px 16px}
 @keyframes bob{50%{transform:translateY(-5px)}}
 @keyframes blink{to{visibility:hidden}}
 @keyframes flicker{0%,92%,100%{opacity:1}94%{opacity:.75}96%{opacity:1}98%{opacity:.8}}
@@ -120,8 +157,27 @@ footer{text-align:center;margin-top:28px;color:var(--muted);font-size:.9rem}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol></svg>
-<div class="wrap">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo-mark" viewBox="0 0 120 120"><defs><linearGradient id="lgBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a3dff"/><stop offset="1" stop-color="#ff2bd6"/></linearGradient>
+<linearGradient id="lgPad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a85"/><stop offset="1" stop-color="#1d1450"/></linearGradient></defs>
+<rect x="3" y="3" width="114" height="114" rx="28" fill="url(#lgBg)"/>
+<rect x="3" y="3" width="114" height="114" rx="28" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+<g fill="#fff" opacity=".9"><rect x="14" y="16" width="4" height="4" rx="1"/><rect x="100" y="12" width="5" height="5" rx="1"/><rect x="104" y="40" width="3" height="3" rx="1"/><rect x="12" y="44" width="3" height="3" rx="1"/></g>
+<path d="M18 92c0-12 8-20 18-20h48c10 0 18 8 18 20 0 9-5 16-13 16-6 0-9-4-13-8H44c-4 4-7 8-13 8-8 0-13-7-13-16z" fill="url(#lgPad)" stroke="#12093a" stroke-width="3" stroke-linejoin="round"/>
+<g fill="#ffd23f"><rect x="30" y="88" width="16" height="5" rx="2.5"/><rect x="35.5" y="82.5" width="5" height="16" rx="2.5"/></g>
+<circle cx="82" cy="95" r="5.5" fill="#ff5d9e"/><circle cx="93" cy="87" r="5.5" fill="#4de1c1"/>
+<g stroke="#12093a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M56 22c-3-8 1-13 4-13M62 22c0-8 5-12 9-10M50 24c-6-6-4-11-1-12" fill="none" stroke="#ff9f1c" stroke-width="4.5"/>
+<circle cx="60" cy="50" r="30" fill="#ffd23f"/>
+<path d="M37 66c4 9 12 14 23 14s19-5 23-14" fill="none" opacity="0"/>
+</g>
+<ellipse cx="45" cy="57" rx="5" ry="3.4" fill="#ff7eb6" opacity=".85"/><ellipse cx="75" cy="57" rx="5" ry="3.4" fill="#ff7eb6" opacity=".85"/>
+<ellipse cx="49" cy="46" rx="4.6" ry="6" fill="#12093a"/><ellipse cx="71" cy="46" rx="4.6" ry="6" fill="#12093a"/>
+<circle cx="50.5" cy="43.5" r="1.7" fill="#fff"/><circle cx="72.5" cy="43.5" r="1.7" fill="#fff"/>
+<path d="M53 56h14l-7 8z" fill="#ff7a00" stroke="#12093a" stroke-width="2.5" stroke-linejoin="round"/>
+<g stroke="#12093a" stroke-width="2.5" stroke-linejoin="round"><path d="M60 79l-11-6v12z" fill="#ff3d71"/><path d="M60 79l11-6v12z" fill="#ff3d71"/><circle cx="60" cy="79" r="3.2" fill="#ff9fb8"/></g>
+</symbol><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol></svg>
+<div class="topbar" id="topbar"><a class="brand" href="#" id="gotop" aria-label="Voltar ao topo do Gio Games"><svg class="lm" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo-mark"/></svg>GIO GAMES</a><button type="button" id="tbsearch" aria-label="Buscar jogo">🔍 Buscar</button><button type="button" id="tbsurprise" aria-label="Me surpreenda">🎲</button></div>
+<div class="wrap" id="top">
   <header>
     <div class="themebar" role="group" aria-label="Tema do site">
       <button type="button" data-tema="auto" aria-pressed="true">Auto</button>
@@ -130,14 +186,7 @@ footer{text-align:center;margin-top:28px;color:var(--muted);font-size:.9rem}
       <button type="button" data-tema="neon" aria-pressed="false">✨ Neon</button>
     </div>
     <div class="mascot-row">
-      <svg class="mascot" viewBox="0 0 48 52" role="img" aria-label="Mascote do Gio Games">
-        <circle cx="24" cy="5" r="4" fill="#ffc107"/><rect x="23" y="8" width="2" height="8" fill="#9a8fc9"/>
-        <rect x="6" y="16" width="36" height="32" rx="6" fill="#ff7eb6"/>
-        <rect x="14" y="26" width="6" height="9" fill="#222"/><rect x="28" y="26" width="6" height="9" fill="#222"/>
-        <rect x="15" y="27" width="2" height="3" fill="#fff"/><rect x="29" y="27" width="2" height="3" fill="#fff"/>
-        <rect x="18" y="39" width="12" height="3" rx="1.5" fill="#222"/>
-        <rect x="1" y="30" width="6" height="10" rx="3" fill="#ff7eb6"/><rect x="41" y="30" width="6" height="10" rx="3" fill="#ff7eb6"/>
-      </svg>
+      <svg class="mascot" viewBox="0 0 120 120" role="img" aria-label="Logo do Gio Games, uma pipoca amarela com um controle de videogame"><use href="#logo-mark"/></svg>
       <div class="bubble" id="bubble" aria-live="polite">Bora jogar?</div>
     </div>
     <h1>GIO GAMES</h1>
@@ -151,6 +200,17 @@ footer{text-align:center;margin-top:28px;color:var(--muted);font-size:.9rem}
       <div class="pnext" id="pnext"></div>
     </div>
   </header>
+
+  <section class="extras" id="extras" aria-label="Atalhos">
+    <div class="strip" id="s-cont" hidden><h3>▶ Continuar de onde parou</h3><div class="row" id="r-cont"></div></div>
+    <div class="strip" id="s-dia" hidden><h3>📅 Jogue hoje: desafios do dia</h3><div class="row" id="r-dia"></div><small>O ✓ marca os jogos que você já abriu hoje. Os desafios mudam todo dia.</small></div>
+    <details class="strip" id="s-ach"><summary id="achsum">🏅 Suas conquistas</summary><div class="ach" id="achgrid"></div><small id="achnote"></small></details>
+  </section>
+  <section class="tools" aria-label="Buscar e filtrar jogos">
+    <div class="top"><input type="search" id="q" placeholder="Buscar jogo (ex.: bola, cartas, dupla)" aria-label="Buscar jogo"><select id="sort" aria-label="Ordenar jogos"><option value="padrao">Ordem padrão</option><option value="novos">Mais novos primeiro</option><option value="az">A a Z</option><option value="nao">Não jogados primeiro</option></select></div>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por tipo"></div>
+  </section>
+  <div class="empty" id="empty" hidden>Nenhum jogo encontrado com esse filtro.<br><button type="button" id="clear">Limpar filtros</button></div>
 
   <main class="grid">
     <article class="card">
@@ -657,6 +717,97 @@ footer{text-align:center;margin-top:28px;color:var(--muted);font-size:.9rem}
     });
   },{rootMargin:"0px"});
   covers.forEach(function(s){io.observe(s);});
+})();
+</script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function rd(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+  function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+  function dayNum(s){var a=s.split("-");return Math.round(Date.UTC(+a[0],+a[1]-1,+a[2])/864e5)}
+  var cards=[].slice.call(document.querySelectorAll("article.card")).filter(function(c){return !c.classList.contains("soon")});
+  var soon=document.querySelector("article.card.soon");
+  var games=cards.map(function(c,i){
+    var a=c.querySelector(".play"),tags=[].map.call(c.querySelectorAll(".tags span"),function(x){return x.textContent.trim()});
+    var d=c.querySelector(".body p")?c.querySelector(".body p").textContent:"";
+    return {i:i,card:c,id:a.getAttribute("href").split("/").pop(),href:a.getAttribute("href"),name:c.querySelector("h2").textContent,tags:tags,
+      novo:!!c.querySelector(".badge"),daily:/do dia|todo dia|de hoje/i.test(d),
+      text:(c.querySelector("h2").textContent+" "+d+" "+tags.join(" ")).toLowerCase(),
+      solo:tags.some(function(t){return /Solo|👤/.test(t)}),
+      grupo:tags.some(function(t){return /dupla|2 a 4|1 a 4|1 ou 2|jogadores/i.test(t)||/👥/.test(t)})};
+  });
+  var byId={};games.forEach(function(g){byId[g.id]=g});
+  /* ---- estado ---- */
+  var played=function(){return rd("giogames_jogados",[])};
+  function noteOpen(id){
+    var u=rd("giogames_ultimos",[]).filter(function(x){return x!==id});u.unshift(id);wr("giogames_ultimos",u.slice(0,4));
+    var h=rd("giogames_hoje",{d:"",ids:[]});if(h.d!==today())h={d:today(),ids:[]};if(h.ids.indexOf(id)<0)h.ids.push(id);wr("giogames_hoje",h);
+    var st=rd("giogames_stats",{n:0,dias:[]});st.n++;if(st.dias.indexOf(today())<0)st.dias.push(today());st.dias=st.dias.slice(-120);wr("giogames_stats",st);
+  }
+  /* ---- atalhos ---- */
+  function pill(g,done){var a=document.createElement("a");a.className="pill"+(done?" done":"");a.href=g.href;a.textContent=(done?"✓ ":"▶ ")+g.name;a.addEventListener("click",function(){noteOpen(g.id);setTimeout(renderAll,0)});return a}
+  function renderStrips(){
+    var u=rd("giogames_ultimos",[]).filter(function(i){return byId[i]});
+    $("s-cont").hidden=!u.length;var r=$("r-cont");r.textContent="";u.slice(0,3).forEach(function(i){r.appendChild(pill(byId[i],false))});
+    var h=rd("giogames_hoje",{d:"",ids:[]});var ids=h.d===today()?h.ids:[];
+    var dl=games.filter(function(g){return g.daily});$("s-dia").hidden=!dl.length;
+    var r2=$("r-dia");r2.textContent="";dl.forEach(function(g){r2.appendChild(pill(g,ids.indexOf(g.id)>-1))});
+  }
+  /* ---- conquistas ---- */
+  function streak(dias){
+    var set={};dias.forEach(function(d){set[dayNum(d)]=1});var t=dayNum(today()),n=0;
+    if(!set[t])t--; while(set[t]){n++;t--} return n;
+  }
+  function renderAch(){
+    var pl=played().filter(function(i){return byId[i]}).length,st=rd("giogames_stats",{n:0,dias:[]}),h=rd("giogames_hoje",{d:"",ids:[]});
+    var hoje=h.d===today()?h.ids.length:0,sq=streak(st.dias),tot=games.length;
+    var list=[["🥇","Primeira partida","Abra o seu primeiro jogo",pl>=1],["🧭","Explorador","Jogue 5 jogos diferentes",pl>=5],
+      ["🎒","Colecionador","Jogue 10 jogos diferentes",pl>=10],["🏆","Mestre do Fliperama","Jogue todos os "+tot+" jogos",pl>=tot&&tot>0],
+      ["🎯","Dia cheio","Abra 3 jogos diferentes no mesmo dia",hoje>=3],["🔥","Sequência de 3","Jogue 3 dias seguidos",sq>=3],
+      ["📆","Visita fiel","Volte em 7 dias diferentes",st.dias.length>=7],["🎮","Maratonista","Abra jogos 25 vezes",st.n>=25]];
+    var g=$("achgrid");g.textContent="";var on=0;
+    list.forEach(function(x){var d=document.createElement("div");if(x[3]){d.className="on";on++}d.innerHTML="<b>"+x[0]+" "+x[1]+"</b>"+x[2];g.appendChild(d)});
+    $("achsum").textContent="🏅 Suas conquistas ("+on+" de "+list.length+")";
+    $("achnote").textContent=st.n+" jogos abertos no total"+(sq>0?" · 🔥 "+sq+(sq===1?" dia seguido":" dias seguidos"):"")+". Fica salvo só neste aparelho.";
+  }
+  /* ---- busca, filtro e ordem ---- */
+  var chips=[{k:"todos",t:"Todos"},{k:"novos",t:"✨ Novos"},{k:"nao",t:"Ainda não joguei"},{k:"solo",t:"👤 Solo"},{k:"grupo",t:"👥 Com amigos"},{k:"dia",t:"📅 Desafio do dia"}];
+  var cnt={};games.forEach(function(g){g.tags.slice(0,2).forEach(function(t){cnt[t]=(cnt[t]||0)+1})});
+  Object.keys(cnt).filter(function(t){return cnt[t]>=2&&!/PC e celular/.test(t)}).sort(function(a,b){return cnt[b]-cnt[a]||a.localeCompare(b)}).forEach(function(t){chips.push({k:"tag:"+t,t:t})});
+  var cur="todos",ch=$("chips");
+  chips.forEach(function(c){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=c.t;b.dataset.k=c.k;b.setAttribute("aria-pressed",c.k==="todos"?"true":"false");
+    b.addEventListener("click",function(){cur=c.k;apply()});ch.appendChild(b)});
+  function match(g){
+    var q=$("q").value.trim().toLowerCase();if(q&&g.text.indexOf(q)<0)return false;
+    var pl=played().indexOf(g.id)>-1;
+    if(cur==="novos")return g.novo; if(cur==="nao")return !pl; if(cur==="solo")return g.solo; if(cur==="grupo")return g.grupo; if(cur==="dia")return g.daily;
+    if(cur.indexOf("tag:")===0)return g.tags.slice(0,2).indexOf(cur.slice(4))>-1;
+    return true;
+  }
+  function apply(){
+    var mode=$("sort").value,pl=played(),order=games.slice();
+    if(mode==="novos")order.reverse(); else if(mode==="az")order.sort(function(a,b){return a.name.localeCompare(b.name,"pt-BR")});
+    else if(mode==="nao")order.sort(function(a,b){return (pl.indexOf(a.id)>-1)-(pl.indexOf(b.id)>-1)||a.i-b.i});
+    order.forEach(function(g,k){g.card.style.order=k});
+    var shown=0;games.forEach(function(g){var ok=match(g);g.card.hidden=!ok;if(ok)shown++});
+    var filtering=!!$("q").value.trim()||cur!=="todos";
+    if(soon){soon.style.order=999;soon.hidden=filtering}
+    $("empty").hidden=shown>0;
+    [].forEach.call(ch.children,function(b){b.setAttribute("aria-pressed",b.dataset.k===cur?"true":"false")});
+  }
+  function renderAll(){renderStrips();renderAch();apply()}
+  $("q").addEventListener("input",apply);$("sort").addEventListener("change",apply);
+  $("clear").addEventListener("click",function(){$("q").value="";cur="todos";apply()});
+  games.forEach(function(g){g.card.querySelector(".play").addEventListener("click",function(){noteOpen(g.id);setTimeout(renderAll,0)})});
+  /* ---- barra do topo ---- */
+  var tb=$("topbar"),hero=document.querySelector("header");
+  function onScroll(){tb.classList.toggle("show",window.scrollY>(hero.offsetTop+hero.offsetHeight*0.55))}
+  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+  $("gotop").addEventListener("click",function(e){e.preventDefault();window.scrollTo({top:0,behavior:"smooth"})});
+  $("tbsurprise").addEventListener("click",function(){$("surprise").click()});
+  $("tbsearch").addEventListener("click",function(){var q=$("q");q.scrollIntoView({block:"center",behavior:"smooth"});setTimeout(function(){q.focus({preventScroll:true})},350)});
+  renderAll();
 })();
 </script>
 </body>
