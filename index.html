@@ -2,7 +2,10 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<style>:root{color-scheme:light}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+.card{content-visibility:auto;contain-intrinsic-size:auto 620px}
+.card svg.cover{contain:paint}
+:root{color-scheme:light}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gio Games</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
@@ -638,6 +641,22 @@ footer{text-align:center;margin-top:28px;color:var(--muted);font-size:.9rem}
       try { localStorage.setItem(KEY, t); } catch(e) {}
     });
   });
+})();
+</script>
+<script>
+/* Capas animadas só rodam enquanto estão visíveis (evita travadas) */
+(function(){
+  var covers=document.querySelectorAll("svg.cover");
+  if(!("IntersectionObserver" in window)||!covers.length) return;
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  covers.forEach(function(s){try{s.pauseAnimations();}catch(e){}});
+  if(reduce) return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      try{ if(e.isIntersecting) e.target.unpauseAnimations(); else e.target.pauseAnimations(); }catch(x){}
+    });
+  },{rootMargin:"0px"});
+  covers.forEach(function(s){io.observe(s);});
 })();
 </script>
 </body>
